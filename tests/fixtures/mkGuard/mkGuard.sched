@@ -1,0 +1,27 @@
+=== Generated schedule for mkGuard ===
+
+Method schedule
+---------------
+Method: push
+Ready signal: s1.i_notFull
+Conflict-free: pop
+Conflicts: push
+ 
+Method: pop
+Ready signal: s2.i_notEmpty
+Conflict-free: push
+Conflicts: pop
+ 
+Rule schedule
+-------------
+Rule: stage
+Predicate: s2.i_notFull && s1.i_notEmpty && (! busy)
+Blocking rules: (none)
+ 
+Rule: toggle
+Predicate: seen[0]
+Blocking rules: stage
+ 
+Logical execution order: push, pop, stage, toggle
+
+=======================================

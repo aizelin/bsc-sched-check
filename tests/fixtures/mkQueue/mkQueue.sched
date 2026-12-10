@@ -1,0 +1,26 @@
+=== Generated schedule for mkQueue ===
+
+Method schedule
+---------------
+Method: put
+Ready signal: q.i_notFull
+Conflict-free: total
+Conflicts: put
+ 
+Method: total
+Ready signal: True
+Conflict-free: put, total
+ 
+Rule schedule
+-------------
+Rule: consume
+Predicate: q.i_notEmpty && (! (cnt == 4'd14))
+Blocking rules: (none)
+ 
+Rule: reset_cnt
+Predicate: cnt == 4'd14
+Blocking rules: (none)
+ 
+Logical execution order: put, total, consume, reset_cnt
+
+=======================================

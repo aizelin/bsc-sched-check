@@ -1,0 +1,27 @@
+=== Generated schedule for mkConflict ===
+
+Method schedule
+---------------
+Method: set
+Ready signal: True
+Sequenced before (restricted): set
+Sequenced after (restricted): get
+ 
+Method: get
+Ready signal: True
+Conflict-free: get
+Sequenced before (restricted): set
+ 
+Rule schedule
+-------------
+Rule: r1
+Predicate: a < 8'd200
+Blocking rules: r2
+ 
+Rule: r2
+Predicate: ! (b == 8'd7)
+Blocking rules: (none)
+ 
+Logical execution order: get, r1, r2, set
+
+==========================================

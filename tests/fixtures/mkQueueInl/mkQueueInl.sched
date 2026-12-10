@@ -1,0 +1,22 @@
+=== Generated schedule for mkQueueInl ===
+
+Method schedule
+---------------
+Method: put
+Ready signal: q.i_notFull
+Conflict-free: total
+Conflicts: put
+ 
+Method: total
+Ready signal: True
+Conflict-free: put, total
+ 
+Rule schedule
+-------------
+Rule: consume
+Predicate: q.i_notEmpty
+Blocking rules: (none)
+ 
+Logical execution order: put, total, consume
+
+==========================================
