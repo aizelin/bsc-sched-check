@@ -1,3 +1,6 @@
 tests/gen/
 tests/out/
 __pycache__/
+build/
+dist/
+*.egg-info/
