@@ -1,0 +1,42 @@
+name: Bug report
+description: The tool crashes, gives a wrong verdict, or does not behave as documented.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for the report. Please check the limits listed in the README first: some inputs are
+        refused on purpose.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `bsc-sched-check --version`, or the commit hash.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Python version, `bsc -v`, `yosys -V`, `sby --version`.
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command and output
+      description: The exact command line and its full output.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal input
+      description: The smallest input files that reproduce the problem (attach them or paste them here).
