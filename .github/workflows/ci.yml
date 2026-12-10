@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unit:
+    name: Unit tests (Python ${{ matrix.python }})
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.9", "3.10", "3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install
+        run: python -m pip install .
+      - name: Console command
+        run: bsc-sched-check --version
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+
+  package:
+    name: Package
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Build sdist and wheel
+        run: |
+          python -m pip install build twine
+          python -m build
+      - name: Check metadata
+        run: python -m twine check --strict dist/*
+
+  end-to-end:
+    name: End-to-end (bsc 2026.07.1, OSS CAD Suite 2026-10-31)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: YosysHQ/setup-oss-cad-suite@v4
+        with:
+          version: "2026-10-31"
+          github-token: ${{ github.token }}
+      - name: Install bsc
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download 2026.07.1 -R B-Lang-org/bsc -p 'bsc-2026.07.1-ubuntu-24.04.tar.gz' -D "$RUNNER_TEMP"
+          mkdir -p "$RUNNER_TEMP/bsc"
+          tar -xzf "$RUNNER_TEMP/bsc-2026.07.1-ubuntu-24.04.tar.gz" -C "$RUNNER_TEMP/bsc"
+          bsc_bin=$(find "$RUNNER_TEMP/bsc" -path '*/bin/bsc' -type f | head -n 1)
+          echo "BSC_HOME=$(dirname "$(dirname "$bsc_bin")")" >> "$GITHUB_ENV"
+      - name: Tool versions
+        run: |
+          "$BSC_HOME/bin/bsc" -v 2>&1 | head -n 1
+          yosys -V
+          sby --version || true
+      - name: End-to-end tests
+        run: bash tests/run.sh
