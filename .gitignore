@@ -1,0 +1,3 @@
+tests/gen/
+tests/out/
+__pycache__/
