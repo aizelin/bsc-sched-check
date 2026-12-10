@@ -33,12 +33,15 @@ Usage:
   --list-parts     print the assertion ids and stop
   --mutate-fire R  self-test: the hardware H is fed WILL_FIRE_RL_R = 1 whatever its guard says (a scheduler that
                    fires rule R too often); the check must then fail
+  --version        print the version and exit
 Exit status: 0 all assertions hold, 1 an assertion fails, 2 unsupported input or tool error.
 """
 import os
 import re
 import subprocess
 import sys
+
+__version__ = "0.1.0"
 
 FIFO2_NS = """// Next-state function of bsc's FIFO2.v (Verilog library): the state (full_reg, empty_reg, data0_reg, data1_reg) is
 // given on ports s_* and the next state is produced on ports n_*.  No reset.  As in FIFO2.v, s_full is FULL_N and
@@ -157,6 +160,8 @@ def generate(src, sched, out, only=None, list_parts=False, mutate=None):
     if set(k for t, k in elements if t == "rule") != set(rules):
         raise Unsupported("rules of the schedule differ from those of the Verilog: "
                           + str(set(k for t, k in elements if t == "rule") ^ set(rules)))
+    if mutate is not None and mutate not in rules:
+        raise Unsupported("--mutate-fire %s: no rule of that name (rules: %s)" % (mutate, ", ".join(rules)))
     missing = set(en_ports) - set("EN_" + k for t, k in elements if t == "method")
     if missing:
         raise Unsupported("methods with an EN port absent from the schedule: " + ", ".join(sorted(missing)))
@@ -355,8 +360,8 @@ miter.v
     return summary, sby, parts, top
 
 
-def main(argv):
-    args = argv[:]
+def main(argv=None):
+    args = list(sys.argv[1:] if argv is None else argv)
     opts = {"run": False, "tools": None, "only": None, "list": False, "mutate": None}
     pos = []
     i = 0
@@ -374,6 +379,9 @@ def main(argv):
         elif a in ("-h", "--help"):
             print(__doc__)
             return 0
+        elif a == "--version":
+            print("bsc-sched-check " + __version__)
+            return 0
         elif a.startswith("--"):
             print("unknown option " + a, file=sys.stderr)
             return 2
@@ -387,6 +395,9 @@ def main(argv):
         summary, _, parts, top = generate(pos[0], pos[1], pos[2], opts["only"], opts["list"], opts["mutate"])
     except Unsupported as e:
         print("bsc-sched-check: unsupported input: " + str(e), file=sys.stderr)
+        return 2
+    except OSError as e:
+        print("bsc-sched-check: " + str(e), file=sys.stderr)
         return 2
     if opts["list"]:
         print("\n".join(parts))
