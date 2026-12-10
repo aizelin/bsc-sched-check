@@ -12,8 +12,8 @@ turns that promise into a one-cycle SMT problem on the generated Verilog and sol
 ## Usage
 
 ```
-bsc -verilog -keep-fires -show-schedule -g mkTop Top.bsv        # produces mkTop.v and mkTop.sched
-python3 bsc_sched_check.py --run [--tools DIR] mkTop.v mkTop.sched outdir
+bsc -verilog -keep-fires -show-schedule -g mkDesign Design.bsv        # produces mkDesign.v and mkDesign.sched
+python3 bsc_sched_check.py --run [--tools DIR] mkDesign.v mkDesign.sched outdir
 ```
 
 `--tools DIR` is a directory with `bin/yosys`, `bin/sby`, `bin/yices` when they are not on `PATH`. Without `--run`
