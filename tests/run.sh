@@ -1,4 +1,6 @@
 #!/bin/bash
+# Copyright 2026 The bsc-sched-check Authors
+# SPDX-License-Identifier: Apache-2.0
 # Test suite: compile three small Bluespec modules with bsc, check that each passes, check that every
 # "scheduler fires rule R unconditionally" mutant is refused, and that a module whose firing conditions bsc inlined
 # is rejected as unsupported.

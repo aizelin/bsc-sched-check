@@ -1,3 +1,5 @@
+// Copyright 2026 The bsc-sched-check Authors
+// SPDX-License-Identifier: Apache-2.0
 // A producer and a consumer around a two-element FIFO, with an accumulator.
 package Queue;
 import FIFO::*;

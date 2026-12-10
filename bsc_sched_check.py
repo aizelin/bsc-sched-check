@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright 2026 The bsc-sched-check Authors
+# SPDX-License-Identifier: Apache-2.0
 """bsc-sched-check: check the schedule of a Bluespec (bsc) module against the Verilog bsc generated for it.
 
 bsc lets several rules fire in one clock cycle and promises that the cycle is equivalent to executing the fired rules

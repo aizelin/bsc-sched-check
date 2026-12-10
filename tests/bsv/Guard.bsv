@@ -1,3 +1,5 @@
+// Copyright 2026 The bsc-sched-check Authors
+// SPDX-License-Identifier: Apache-2.0
 // Two-stage pipeline whose rules carry implicit guards (FIFO first/enq/deq) and an explicit one.
 package Guard;
 import FIFO::*;

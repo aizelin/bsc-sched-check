@@ -1,3 +1,5 @@
+// Copyright 2026 The bsc-sched-check Authors
+// SPDX-License-Identifier: Apache-2.0
 // Two rules that conflict on their registers, plus a method that writes one of them.
 package Conflict;
 

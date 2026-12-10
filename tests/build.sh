@@ -1,4 +1,6 @@
 #!/bin/bash
+# Copyright 2026 The bsc-sched-check Authors
+# SPDX-License-Identifier: Apache-2.0
 # Compile the three test modules with bsc into tests/gen/<Module>/ (Verilog + schedule).
 # BSC_HOME (default $HOME/bsc-src/inst) must contain bin/bsc and lib/Verilog.
 set -e
