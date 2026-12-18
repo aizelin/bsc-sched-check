@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- README restructured: motivation ("Why does this exist?"), two diagrams of the check, a worked example, assertion and exit-status tables, FAQ.
+
 ## [0.1.0] - 2026-12-10
 
 First public release.
