@@ -2,6 +2,8 @@
 
 # bsc-sched-check
 
+[Français](README.fr.md) · **English**
+
 **Does the Verilog that `bsc` generated really do what `bsc`'s schedule says?**<br/>
 Find out with one model-checking run, for every state and every input.
 
@@ -268,6 +270,11 @@ No other tool validating `bsc`'s generated Verilog against its schedule is known
 approaches: Moore's translation of BSV to PVS (model level, PhD thesis, McMaster University, 2022), the Kôika
 calculus with a verified compiler (a different language), and SPIN-based refinement checking of BSV specifications
 (2008).
+
+## See also
+
+[nextpnr-ecp5-equiv](https://github.com/aizelin/nextpnr-ecp5-equiv) checks a later step of a hardware flow: the netlist
+written by nextpnr-ecp5 against the one it was given.
 
 ## Contributing
 
