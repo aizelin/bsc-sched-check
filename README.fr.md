@@ -54,28 +54,15 @@ chaque compilation, sans avoir à faire confiance à l'ordonnanceur**.
 
 ## Principe
 
-```mermaid
-flowchart LR
-  BSV["Design.bsv"] -->|"bsc -verilog -keep-fires<br/>-show-schedule"| V["mkTop.v"]
-  BSV --> S["mkTop.sched<br/>ordre logique d'exécution"]
-  V --> T(["bsc-sched-check"])
-  S --> T
-  T --> M["miter.v + check.sby"]
-  M -->|"SymbiYosys + Yices"| R{{"PASS<br/>ou FAIL + VCD"}}
-```
+<p align="center">
+  <img alt="bsc-sched-check compare, sur un cycle d'horloge depuis tout état et toute entrée, le Verilog produit par bsc avec ses règles exécutées une à une dans l'ordre affiché ; un solveur répond PASS, ou FAIL avec un chronogramme ; les outils SMT, FIFO2_ns.v et la réécriture du Verilog sont crus sur parole, et les valeurs de retour des méthodes ne sont pas contrôlées" src="docs/img/how-it-works.fr.svg" width="640">
+</p>
 
 L'outil réécrit le Verilog en fonction d'état suivant du module (les registres d'état deviennent des entrées, les
 décisions `WILL_FIRE_RL_*` sont coupées, les instances de FIFO2 sont remplacées par leur fonction d'état suivant). Il
 construit ensuite un **miter** : d'un côté le matériel, rebouclé sur ses propres décisions de déclenchement ; de l'autre
 une chaîne de copies du module, une par élément de l'ordre logique. Chaque copie n'exécute que son élément, seulement si le
 matériel l'a déclenché, sur l'état laissé par la copie précédente.
-
-```mermaid
-flowchart LR
-  S0(("état S")) --> H["matériel H<br/>un cycle d'horloge"] --> N1(("état suivant N"))
-  S0 --> C1["copie : r1<br/>si H l'a déclenchée"] --> C2["copie : r2<br/>si H l'a déclenchée"] --> C3["copie : set<br/>si H l'a déclenchée"] --> N2(("état N'"))
-  N1 -. "doivent être égaux" .- N2
-```
 
 - **Validation de traduction d'une exécution de `bsc`.** L'ordonnanceur n'est pas de confiance ; sa sortie est contrôlée.
 - **Tous les états, toutes les entrées.** La propriété vaut pour tout état des registres et des FIFO, pas seulement les
